@@ -1,0 +1,703 @@
+/* ===================================================================
+   ADMIN CONTROL CENTER - ENHANCED OVERVIEW
+   Visual refresh only: no navigation/workflow behavior changes
+   =================================================================== */
+
+.controlCenter {
+  min-height: 100vh;
+  position: relative;
+  padding: 44px 36px 96px;
+  overflow-y: auto;
+  background:
+    radial-gradient(circle at 12% 8%, rgba(33, 150, 243, 0.22) 0%, rgba(33, 150, 243, 0) 36%),
+    radial-gradient(circle at 88% 16%, rgba(156, 39, 176, 0.18) 0%, rgba(156, 39, 176, 0) 32%),
+    linear-gradient(180deg, #edf3ff 0%, #f4f7fc 45%, #f8fafd 100%);
+}
+
+.controlCenter::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.34) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.34) 1px, transparent 1px);
+  background-size: 36px 36px;
+  opacity: 0.32;
+  z-index: 0;
+}
+
+.header,
+.visualSection,
+.metricsStrip,
+.navigationSection,
+.showcaseSection,
+.guidanceSection,
+.bottomHeroSection {
+  position: relative;
+  z-index: 1;
+}
+
+/* ===================================================================
+   PAGE HEADER
+   =================================================================== */
+
+.header {
+  max-width: 1180px;
+  margin: 0 auto 34px;
+  text-align: center;
+  padding: 42px 30px;
+  border-radius: 26px;
+  border: 1px solid rgba(33, 150, 243, 0.18);
+  background:
+    linear-gradient(140deg, rgba(255, 255, 255, 0.9) 0%, rgba(239, 246, 255, 0.82) 100%);
+  box-shadow:
+    0 14px 34px rgba(36, 78, 138, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.72);
+}
+
+.title {
+  font-size: clamp(2rem, 3.5vw, 3rem);
+  font-weight: 800;
+  color: #152445;
+  margin: 0 0 12px;
+  letter-spacing: -0.02em;
+  line-height: 1.14;
+}
+
+.welcome {
+  font-size: 1.02rem;
+  color: #43566f;
+  line-height: 1.72;
+  max-width: 780px;
+  margin: 0 auto 16px;
+}
+
+.systemInfo {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font-size: 0.84rem;
+  color: #4f6078;
+  padding: 8px 14px;
+  border-radius: 999px;
+  border: 1px solid rgba(76, 96, 122, 0.2);
+  background: rgba(255, 255, 255, 0.86);
+}
+
+.status strong {
+  color: #1f7a4d;
+  font-weight: 700;
+}
+
+.divider {
+  color: #a8b6c8;
+}
+
+.date {
+  font-weight: 600;
+}
+
+/* ===================================================================
+   VISUAL SECTION
+   =================================================================== */
+
+.visualSection {
+  max-width: 1220px;
+  margin: 0 auto 24px;
+  border-radius: 24px;
+  border: 1px solid rgba(142, 180, 219, 0.5);
+  background: linear-gradient(130deg, rgba(15, 30, 58, 0.88) 0%, rgba(26, 66, 118, 0.86) 60%, rgba(35, 93, 164, 0.8) 100%);
+  box-shadow: 0 20px 42px rgba(21, 54, 94, 0.24);
+  padding: 36px;
+  display: grid;
+  grid-template-columns: 1.25fr 1fr;
+  gap: 28px;
+  overflow: hidden;
+}
+
+.visualIntro {
+  position: relative;
+  z-index: 2;
+}
+
+.visualTag {
+  display: inline-block;
+  font-size: 0.74rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: #d6ebff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 999px;
+  padding: 6px 10px;
+  margin-bottom: 14px;
+}
+
+.visualTitle {
+  color: #f4f8ff;
+  font-size: clamp(1.6rem, 2.6vw, 2.4rem);
+  line-height: 1.22;
+  margin: 0 0 12px;
+  font-weight: 800;
+}
+
+.visualDescription {
+  color: rgba(229, 239, 255, 0.95);
+  font-size: 0.98rem;
+  line-height: 1.72;
+  max-width: 640px;
+}
+
+.visualActions {
+  margin-top: 18px;
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.visualButtonPrimary,
+.visualButtonSecondary {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.visualButtonPrimary {
+  color: #0f2f5d;
+  background: linear-gradient(140deg, #f9fbff 0%, #d9ecff 100%);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+}
+
+.visualButtonSecondary {
+  color: #edf4ff;
+  background: rgba(255, 255, 255, 0.12);
+  border: 1px solid rgba(226, 236, 255, 0.4);
+}
+
+.visualButtonPrimary:hover,
+.visualButtonSecondary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 18px rgba(8, 26, 54, 0.28);
+}
+
+.visualCanvas {
+  min-height: 250px;
+  border-radius: 20px;
+  border: 1px solid rgba(230, 241, 255, 0.2);
+  background: linear-gradient(140deg, rgba(5, 23, 49, 0.58) 0%, rgba(18, 45, 84, 0.68) 100%);
+  position: relative;
+  overflow: hidden;
+}
+
+.canvasRingOne,
+.canvasRingTwo,
+.canvasRingThree {
+  position: absolute;
+  border-radius: 50%;
+  border: 1px dashed rgba(191, 223, 255, 0.38);
+}
+
+.canvasRingOne {
+  width: 210px;
+  height: 210px;
+  top: 22px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.canvasRingTwo {
+  width: 150px;
+  height: 150px;
+  top: 52px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.canvasRingThree {
+  width: 90px;
+  height: 90px;
+  top: 82px;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.canvasCenter,
+.canvasNodeA,
+.canvasNodeB,
+.canvasNodeC,
+.canvasNodeD {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+.canvasCenter {
+  width: 82px;
+  height: 82px;
+  top: 86px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: linear-gradient(145deg, #7fc3ff 0%, #4b9ff2 100%);
+  color: #0e2a4e;
+  font-size: 0.8rem;
+  font-weight: 800;
+  border: 1px solid rgba(223, 242, 255, 0.9);
+  box-shadow: 0 10px 24px rgba(34, 100, 171, 0.4);
+}
+
+.canvasNodeA,
+.canvasNodeB,
+.canvasNodeC,
+.canvasNodeD {
+  width: 44px;
+  height: 44px;
+  background: rgba(255, 255, 255, 0.2);
+  border: 1px solid rgba(226, 241, 255, 0.42);
+  font-size: 1rem;
+}
+
+.canvasNodeA { top: 30px; left: 18%; }
+.canvasNodeB { top: 36px; right: 16%; }
+.canvasNodeC { bottom: 30px; left: 24%; }
+.canvasNodeD { bottom: 26px; right: 20%; }
+
+/* ===================================================================
+   METRICS STRIP
+   =================================================================== */
+
+.metricsStrip {
+  max-width: 1220px;
+  margin: 0 auto 30px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+}
+
+.metricCard {
+  background: linear-gradient(150deg, rgba(255, 255, 255, 0.94) 0%, rgba(241, 247, 255, 0.9) 100%);
+  border: 1px solid rgba(179, 205, 232, 0.48);
+  border-radius: 16px;
+  padding: 18px 18px 16px;
+  box-shadow: 0 8px 18px rgba(39, 75, 120, 0.1);
+}
+
+.metricLabel {
+  color: #60738d;
+  font-size: 0.79rem;
+  text-transform: uppercase;
+  letter-spacing: 0.09em;
+  margin-bottom: 6px;
+}
+
+.metricValue {
+  color: #1d2b46;
+  font-size: 1.7rem;
+  font-weight: 800;
+  line-height: 1.2;
+  margin-bottom: 4px;
+}
+
+.metricHint {
+  color: #627995;
+  font-size: 0.86rem;
+  line-height: 1.5;
+}
+
+/* ===================================================================
+   NAVIGATION SECTION
+   =================================================================== */
+
+.navigationSection {
+  max-width: 1220px;
+  margin: 0 auto 38px;
+}
+
+.sectionTitle {
+  font-size: clamp(1.55rem, 2.5vw, 2.1rem);
+  font-weight: 800;
+  color: #1a2742;
+  margin: 0 0 8px;
+  text-align: center;
+}
+
+.sectionDescription {
+  font-size: 0.98rem;
+  color: #667b93;
+  text-align: center;
+  margin: 0 0 26px;
+}
+
+.navigationGrid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(280px, 1fr));
+  gap: 20px;
+}
+
+.navCard {
+  position: relative;
+  overflow: hidden;
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.95) 0%, rgba(246, 250, 255, 0.95) 100%);
+  border: 1px solid rgba(166, 194, 225, 0.42);
+  border-radius: 18px;
+  text-decoration: none;
+  display: flex;
+  flex-direction: column;
+  padding: 30px 28px 28px;
+  transition: transform 0.28s ease, box-shadow 0.28s ease, border-color 0.28s ease;
+  box-shadow: 0 8px 20px rgba(34, 69, 116, 0.08);
+}
+
+.navCard::after {
+  content: '';
+  position: absolute;
+  top: -80px;
+  right: -70px;
+  width: 180px;
+  height: 180px;
+  background: radial-gradient(circle, rgba(33, 150, 243, 0.2) 0%, rgba(33, 150, 243, 0) 68%);
+  transition: transform 0.28s ease;
+  transform: scale(0.9);
+}
+
+.navCard:hover {
+  transform: translateY(-5px);
+  border-color: rgba(33, 150, 243, 0.5);
+  box-shadow: 0 16px 34px rgba(33, 79, 143, 0.18);
+}
+
+.navCard:hover::after {
+  transform: scale(1.06);
+}
+
+.navIcon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: grid;
+  place-items: center;
+  font-size: 1.8rem;
+  margin-bottom: 14px;
+  background: linear-gradient(145deg, rgba(33, 150, 243, 0.2) 0%, rgba(103, 58, 183, 0.16) 100%);
+  border: 1px solid rgba(255, 255, 255, 0.75);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.78);
+}
+
+.navTitle {
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: #1d2943;
+  margin: 0 0 10px;
+  line-height: 1.25;
+}
+
+.navDescription {
+  font-size: 0.98rem;
+  color: #51667e;
+  line-height: 1.58;
+  margin: 0 0 18px;
+  flex-grow: 1;
+}
+
+.navAction {
+  font-size: 0.95rem;
+  color: #1665c1;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+}
+
+.navCard:hover .navAction {
+  gap: 10px;
+}
+
+/* ===================================================================
+   SHOWCASE SECTION
+   =================================================================== */
+
+.showcaseSection {
+  max-width: 1220px;
+  margin: 10px auto 34px;
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  gap: 16px;
+}
+
+.showcasePanelPrimary,
+.showcasePanelSecondary {
+  border-radius: 18px;
+  border: 1px solid rgba(168, 196, 224, 0.45);
+  background: linear-gradient(140deg, rgba(255, 255, 255, 0.93) 0%, rgba(244, 249, 255, 0.91) 100%);
+  box-shadow: 0 12px 24px rgba(37, 72, 118, 0.1);
+  padding: 22px 24px;
+}
+
+.showcaseTitle {
+  font-size: 1.18rem;
+  color: #213252;
+  margin: 0 0 8px;
+}
+
+.showcaseText {
+  font-size: 0.95rem;
+  color: #536a85;
+  line-height: 1.65;
+}
+
+.showcaseFlow {
+  margin-top: 14px;
+  border-radius: 12px;
+  border: 1px solid rgba(197, 219, 240, 0.66);
+  background: rgba(248, 252, 255, 0.9);
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  color: #1b3f70;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+
+.showcaseLink {
+  margin-top: 14px;
+  display: inline-block;
+  text-decoration: none;
+  color: #1558a6;
+  font-weight: 700;
+  font-size: 0.92rem;
+}
+
+/* ===================================================================
+   GUIDANCE SECTION
+   =================================================================== */
+
+.guidanceSection {
+  max-width: 1220px;
+  margin: 0 auto 34px;
+  background:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.94) 0%, rgba(245, 249, 255, 0.94) 100%);
+  border: 1px solid rgba(166, 194, 225, 0.42);
+  border-radius: 18px;
+  padding: 28px 30px;
+  box-shadow: 0 10px 24px rgba(37, 72, 118, 0.1);
+}
+
+.guidanceTitle {
+  font-size: 1.3rem;
+  font-weight: 800;
+  color: #1c2c4a;
+  margin: 0 0 16px;
+}
+
+.workflowList {
+  list-style: none;
+  counter-reset: workflow;
+  padding: 0;
+  margin: 0;
+  display: grid;
+  gap: 11px;
+}
+
+.workflowList li {
+  counter-increment: workflow;
+  position: relative;
+  padding: 10px 10px 10px 48px;
+  border-radius: 12px;
+  font-size: 0.94rem;
+  color: #4f6079;
+  line-height: 1.62;
+  background: rgba(255, 255, 255, 0.72);
+  border: 1px solid rgba(207, 224, 241, 0.8);
+}
+
+.workflowList li::before {
+  content: counter(workflow);
+  position: absolute;
+  left: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #ffffff;
+  font-size: 0.78rem;
+  font-weight: 700;
+  background: linear-gradient(160deg, #1976d2 0%, #1565c0 100%);
+}
+
+.workflowList li strong {
+  color: #223252;
+  font-weight: 700;
+}
+
+/* ===================================================================
+   BOTTOM HERO SECTION
+   =================================================================== */
+
+.bottomHeroSection {
+  max-width: 1220px;
+  margin: 0 auto;
+}
+
+.bottomHeroContent {
+  border-radius: 24px;
+  border: 1px solid rgba(143, 179, 217, 0.48);
+  background:
+    radial-gradient(circle at 18% 20%, rgba(137, 196, 255, 0.26) 0%, rgba(137, 196, 255, 0) 34%),
+    radial-gradient(circle at 90% 85%, rgba(143, 126, 255, 0.26) 0%, rgba(143, 126, 255, 0) 34%),
+    linear-gradient(160deg, rgba(240, 246, 255, 0.96) 0%, rgba(229, 240, 255, 0.93) 100%);
+  padding: 36px 32px;
+  box-shadow: 0 16px 36px rgba(30, 64, 108, 0.14);
+}
+
+.bottomHeroTitle {
+  margin: 0 0 12px;
+  font-size: clamp(1.45rem, 2.3vw, 2.2rem);
+  color: #1b2f4f;
+  line-height: 1.2;
+  font-weight: 800;
+  max-width: 920px;
+}
+
+.bottomHeroText {
+  font-size: 0.98rem;
+  color: #506582;
+  line-height: 1.7;
+  max-width: 880px;
+}
+
+.bottomHeroActions {
+  margin-top: 18px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.bottomHeroPrimary,
+.bottomHeroSecondary {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 10px 16px;
+  font-size: 0.88rem;
+  font-weight: 700;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.bottomHeroPrimary {
+  color: #f3f8ff;
+  background: linear-gradient(145deg, #2f86e7 0%, #276fd0 100%);
+  box-shadow: 0 8px 18px rgba(42, 104, 176, 0.3);
+}
+
+.bottomHeroSecondary {
+  color: #1559a8;
+  background: rgba(255, 255, 255, 0.86);
+  border: 1px solid rgba(40, 109, 186, 0.25);
+}
+
+.bottomHeroPrimary:hover,
+.bottomHeroSecondary:hover {
+  transform: translateY(-2px);
+}
+
+/* ===================================================================
+   RESPONSIVE DESIGN
+   =================================================================== */
+
+@media (max-width: 1024px) {
+  .controlCenter {
+    padding: 36px 22px 44px;
+  }
+
+  .visualSection {
+    grid-template-columns: 1fr;
+    padding: 26px 22px;
+  }
+
+  .visualCanvas {
+    min-height: 220px;
+  }
+
+  .metricsStrip {
+    grid-template-columns: 1fr;
+  }
+
+  .navigationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .showcaseSection {
+    grid-template-columns: 1fr;
+  }
+
+  .header {
+    padding: 34px 22px;
+  }
+
+  .guidanceSection {
+    padding: 24px 22px;
+  }
+}
+
+@media (max-width: 640px) {
+  .title {
+    font-size: 1.78rem;
+  }
+
+  .welcome {
+    font-size: 0.94rem;
+  }
+
+  .systemInfo {
+    width: 100%;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+
+  .navCard {
+    padding: 20px;
+  }
+
+  .visualTitle {
+    font-size: 1.42rem;
+  }
+
+  .visualDescription,
+  .metricHint,
+  .showcaseText,
+  .bottomHeroText {
+    font-size: 0.9rem;
+  }
+
+  .bottomHeroContent {
+    padding: 24px 20px;
+  }
+
+  .navTitle {
+    font-size: 1.08rem;
+  }
+
+  .navDescription,
+  .navAction {
+    font-size: 0.88rem;
+  }
+
+  .guidanceTitle {
+    font-size: 1.15rem;
+  }
+
+  .workflowList li {
+    font-size: 0.9rem;
+    padding-left: 44px;
+  }
+}

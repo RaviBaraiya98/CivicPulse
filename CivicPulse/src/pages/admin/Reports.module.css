@@ -1,0 +1,484 @@
+/* Reports Page Styles */
+.reportsPage {
+  padding: 2rem;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Loading State */
+.loading {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 400px;
+  gap: 1rem;
+}
+
+.spinner {
+  width: 48px;
+  height: 48px;
+  border: 4px solid #e0e0e0;
+  border-top-color: #2196f3;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Page Header */
+.pageHeader {
+  margin-bottom: 2rem;
+}
+
+.headerContent {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.headerContent h1 {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 0.5rem 0;
+}
+
+.headerSubtitle {
+  font-size: 1rem;
+  color: #616161;
+  margin: 0;
+}
+
+.headerActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-shrink: 0;
+}
+
+/* Filters Card */
+.filtersCard {
+  padding: 1.5rem;
+  margin-bottom: 2rem;
+}
+
+.filterTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #424242;
+  margin: 0 0 1rem 0;
+}
+
+.filtersGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+  gap: 1rem;
+}
+
+.filterGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.filterGroup label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #757575;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Error Banner */
+.errorBanner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #fef2f2;
+  border: 1px solid #fecaca;
+  border-radius: 0.5rem;
+  margin-bottom: 2rem;
+}
+
+.errorBanner p {
+  flex: 1;
+  margin: 0;
+  color: #dc2626;
+}
+
+/* Report Header */
+.reportHeader {
+  margin-bottom: 2rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.reportMeta h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #111827;
+  margin: 0 0 0.5rem 0;
+}
+
+.reportGenerated {
+  font-size: 0.875rem;
+  color: #6b7280;
+  margin: 0;
+}
+
+/* Section */
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #1f2937;
+  margin: 0 0 1.25rem 0;
+  padding-bottom: 0.75rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+/* Summary Grid */
+.summaryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.summaryCard {
+  padding: 1.25rem;
+  display: flex;
+  align-items: flex-start;
+  gap: 1rem;
+  position: relative;
+}
+
+.summaryCard.highlight {
+  background: linear-gradient(135deg, #eff6ff 0%, #dbeafe 100%);
+  border-color: #93c5fd;
+}
+
+.summaryIcon {
+  font-size: 1.75rem;
+  flex-shrink: 0;
+}
+
+.summaryContent {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.summaryValue {
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: #111827;
+  line-height: 1;
+}
+
+.summaryLabel {
+  font-size: 0.8125rem;
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.trendBadge {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  font-size: 0.75rem;
+  font-weight: 600;
+}
+
+/* Trend Card */
+.trendCard {
+  padding: 1rem 1.25rem;
+  background: #f9fafb;
+}
+
+.trendHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.5rem;
+}
+
+.trendTitle {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #374151;
+}
+
+.trendDetails {
+  display: flex;
+  gap: 2rem;
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+/* Table Card */
+.tableCard {
+  padding: 0;
+  overflow: hidden;
+}
+
+.tableTitle {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #374151;
+  margin: 0;
+  padding: 1rem 1.25rem;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.tableWrapper {
+  overflow-x: auto;
+}
+
+.dataTable {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.dataTable th,
+.dataTable td {
+  padding: 0.875rem 1.25rem;
+  text-align: left;
+  border-bottom: 1px solid #f3f4f6;
+}
+
+.dataTable th {
+  background: #f9fafb;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #6b7280;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.dataTable tbody tr:hover {
+  background: #f9fafb;
+}
+
+.dataTable .success {
+  color: #059669;
+  font-weight: 600;
+}
+
+.dataTable .warning {
+  color: #d97706;
+  font-weight: 600;
+}
+
+.dataTable .danger {
+  color: #dc2626;
+  font-weight: 600;
+}
+
+.zoneName,
+.deptName {
+  font-weight: 600;
+  color: #111827;
+}
+
+.issueId {
+  font-family: monospace;
+  font-weight: 600;
+  color: #2563eb;
+}
+
+/* Rate Cell */
+.rateCell {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.rateBar {
+  width: 60px;
+  height: 6px;
+  background: #e5e7eb;
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.rateFill {
+  height: 100%;
+  border-radius: 6px;
+  transition: width 0.3s ease;
+}
+
+/* Category Grid */
+.categoryGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 1rem;
+}
+
+.categoryCard {
+  padding: 1.25rem;
+}
+
+.categoryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1rem;
+}
+
+.categoryName {
+  font-weight: 600;
+  color: #111827;
+}
+
+.categoryStats {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 0.5rem;
+}
+
+.categoryStat {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+
+.categoryStat .statValue {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.categoryStat .statLabel {
+  font-size: 0.6875rem;
+  color: #6b7280;
+  text-transform: uppercase;
+}
+
+/* SLA Header */
+.slaHeader {
+  margin-bottom: 1.5rem;
+}
+
+.slaSummary {
+  display: flex;
+  gap: 3rem;
+  padding: 1.25rem 1.5rem;
+  background: #fef2f2;
+  border-color: #fecaca;
+}
+
+.slaMetric {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.slaValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #111827;
+}
+
+.slaValue.danger {
+  color: #dc2626;
+}
+
+.slaLabel {
+  font-size: 0.8125rem;
+  color: #6b7280;
+}
+
+/* Report Footer */
+.reportFooter {
+  margin-top: 3rem;
+  padding-top: 2rem;
+  border-top: 2px solid #e5e7eb;
+}
+
+.footerContent {
+  text-align: center;
+}
+
+.footerContent p {
+  margin: 0.25rem 0;
+  color: #6b7280;
+}
+
+.footerNote {
+  font-size: 0.875rem;
+}
+
+.footerTimestamp {
+  font-size: 0.75rem;
+  font-family: monospace;
+  color: #9ca3af;
+}
+
+/* Print Styles */
+@media print {
+  .reportsPage {
+    padding: 0;
+  }
+
+  .headerActions,
+  .filtersCard {
+    display: none;
+  }
+
+  .section {
+    page-break-inside: avoid;
+  }
+
+  .dataTable th {
+    background: #f3f4f6 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+  .reportsPage {
+    padding: 1rem;
+  }
+
+  .headerContent {
+    flex-direction: column;
+  }
+
+  .headerActions {
+    width: 100%;
+    flex-direction: column;
+  }
+
+  .filtersGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .summaryGrid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .trendDetails {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .slaSummary {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .categoryStats {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}

@@ -1,0 +1,97 @@
+.badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 600;
+  border-radius: 9999px;
+  white-space: nowrap;
+}
+
+/* Sizes */
+.small {
+  padding: 0.25rem 0.625rem;
+  font-size: 0.75rem;
+}
+
+.medium {
+  padding: 0.375rem 0.875rem;
+  font-size: 0.875rem;
+}
+
+.large {
+  padding: 0.5rem 1rem;
+  font-size: 1rem;
+}
+
+/* Variants */
+.default {
+  background: #e0e0e0;
+  color: #424242;
+}
+
+.primary {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.success {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.warning {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.error {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.info {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+/* Status-specific variants */
+.pending {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.inProgress {
+  background: #e3f2fd;
+  color: #1976d2;
+}
+
+.resolved {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.rejected {
+  background: #ffebee;
+  color: #c62828;
+}
+
+/* Severity variants */
+.low {
+  background: #e8f5e9;
+  color: #2e7d32;
+}
+
+.medium {
+  background: #fff3e0;
+  color: #e65100;
+}
+
+.high {
+  background: #ffebee;
+  color: #c62828;
+}
+
+.critical {
+  background: #c62828;
+  color: #ffffff;
+}

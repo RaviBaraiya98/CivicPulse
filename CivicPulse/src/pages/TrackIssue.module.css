@@ -1,0 +1,801 @@
+.trackPage {
+  min-height: 100vh;
+  background: #fafafa;
+  padding: 4rem 2rem;
+}
+
+.container {
+  max-width: 1000px;
+  margin: 0 auto;
+}
+
+/* Header */
+.header {
+  text-align: center;
+  margin-bottom: 3rem;
+}
+
+.header h1 {
+  font-size: 3rem;
+  font-weight: 700;
+  color: #212121;
+  margin-bottom: 1rem;
+}
+
+.subtitle {
+  font-size: 1.25rem;
+  color: #616161;
+  max-width: 700px;
+  margin: 0 auto;
+  line-height: 1.6;
+}
+
+/* Search Card */
+.searchCard {
+  padding: 2.5rem;
+  margin-bottom: 2rem;
+}
+
+.searchForm {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.searchGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.searchLabel {
+  font-weight: 600;
+  color: #212121;
+  font-size: 1.125rem;
+}
+
+.searchInputGroup {
+  display: flex;
+  gap: 1rem;
+}
+
+.searchInput {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  border: 2px solid #e0e0e0;
+  border-radius: 0.5rem;
+  font-size: 1.125rem;
+  font-family: monospace;
+  transition: all 0.2s ease;
+  text-transform: uppercase;
+}
+
+.searchInput:focus {
+  outline: none;
+  border-color: #2196f3;
+  box-shadow: 0 0 0 3px rgba(33, 150, 243, 0.1);
+}
+
+.searchHint {
+  font-size: 0.875rem;
+  color: #757575;
+  margin: 0;
+}
+
+/* Error Message */
+.errorMessage {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #ffebee;
+  border: 1px solid #ef5350;
+  border-radius: 0.5rem;
+  margin-top: 1rem;
+}
+
+.errorIcon {
+  font-size: 1.5rem;
+}
+
+.errorMessage p {
+  color: #c62828;
+  margin: 0;
+  font-weight: 500;
+}
+
+/* Issue Details */
+.issueDetails {
+  display: flex;
+  flex-direction: column;
+  gap: 2rem;
+}
+
+.issueCard {
+  padding: 2.5rem;
+}
+
+.issueHeader {
+  padding-bottom: 2rem;
+  border-bottom: 2px solid #f5f5f5;
+  margin-bottom: 2rem;
+}
+
+.issueHeaderTop {
+  display: flex;
+  justify-content: space-between;
+  align-items: start;
+  gap: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.issueTitle {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0 0 0.5rem 0;
+}
+
+.issueId {
+  font-family: monospace;
+  color: #757575;
+  font-size: 1rem;
+  margin: 0;
+}
+
+.issueMeta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2rem;
+}
+
+.metaItem {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.metaLabel {
+  color: #757575;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.metaValue {
+  color: #212121;
+  font-weight: 600;
+}
+
+.issueContent {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.issueContent h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0;
+}
+
+.description {
+  color: #616161;
+  line-height: 1.6;
+  font-size: 1rem;
+  margin: 0;
+}
+
+/* Images Section */
+.imagesSection {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.imageGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.imageItem {
+  aspect-ratio: 16/9;
+  border-radius: 0.5rem;
+  overflow: hidden;
+  border: 2px solid #e0e0e0;
+}
+
+.imageItem img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Timeline */
+.timelineCard {
+  padding: 2.5rem;
+}
+
+.timelineTitle {
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 2rem 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  padding-left: 2rem;
+}
+
+.timeline::before {
+  content: '';
+  position: absolute;
+  left: 0.5rem;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: #e0e0e0;
+}
+
+.timelineItem {
+  position: relative;
+  padding-bottom: 2rem;
+  opacity: 0.5;
+}
+
+.timelineItem.active {
+  opacity: 1;
+}
+
+.timelineItem.resolved {
+  opacity: 1;
+}
+
+.timelineItem.rejected {
+  opacity: 1;
+}
+
+.timelineItem:last-child {
+  padding-bottom: 0;
+}
+
+.timelineDot {
+  position: absolute;
+  left: -1.5rem;
+  top: 0.25rem;
+  width: 1rem;
+  height: 1rem;
+  background: #e0e0e0;
+  border: 3px solid #ffffff;
+  border-radius: 50%;
+  z-index: 1;
+}
+
+.timelineItem.active .timelineDot {
+  background: #2196f3;
+  box-shadow: 0 0 0 4px rgba(33, 150, 243, 0.2);
+}
+
+.timelineItem.resolved .timelineDot {
+  background: #66bb6a;
+  box-shadow: 0 0 0 4px rgba(102, 187, 106, 0.2);
+}
+
+.timelineItem.rejected .timelineDot {
+  background: #ef5350;
+  box-shadow: 0 0 0 4px rgba(239, 83, 80, 0.2);
+}
+
+.timelineContent h4 {
+  font-size: 1.125rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 0.5rem 0;
+}
+
+.timelineDate {
+  font-size: 0.875rem;
+  color: #757575;
+  margin: 0 0 0.5rem 0;
+}
+
+.timelineDesc {
+  color: #616161;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Engagement Card */
+.engagementCard {
+  padding: 2rem;
+}
+
+.engagementCard h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 1.5rem 0;
+}
+
+.engagement {
+  display: flex;
+  gap: 3rem;
+}
+
+.engagementStat {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.statIcon {
+  font-size: 2.5rem;
+}
+
+.statValue {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0;
+  line-height: 1;
+}
+
+.statLabel {
+  font-size: 0.875rem;
+  color: #757575;
+  margin: 0.25rem 0 0 0;
+}
+
+/* Sample Card */
+.sampleCard {
+  padding: 2rem;
+  margin-top: 3rem;
+}
+
+.sampleCard h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 0.5rem 0;
+}
+
+.sampleDesc {
+  color: #616161;
+  margin: 0 0 1.5rem 0;
+  line-height: 1.5;
+}
+
+.sampleList {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+.sampleButton {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  background: #ffffff;
+  border: 2px solid #e0e0e0;
+  border-radius: 0.5rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+  text-align: left;
+}
+
+.sampleButton:hover {
+  border-color: #2196f3;
+  background: #e3f2fd;
+  transform: translateX(4px);
+}
+
+.sampleId {
+  font-family: monospace;
+  font-weight: 600;
+  color: #2196f3;
+  font-size: 0.875rem;
+  min-width: 100px;
+}
+
+.sampleTitle {
+  flex: 1;
+  color: #424242;
+  font-size: 0.875rem;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .trackPage {
+    padding: 2rem 1rem;
+  }
+
+  .header h1 {
+    font-size: 2rem;
+  }
+
+  .subtitle {
+    font-size: 1.125rem;
+  }
+
+  .searchCard,
+  .issueCard,
+  .timelineCard,
+  .engagementCard,
+  .sampleCard {
+    padding: 1.5rem;
+  }
+
+  .searchInputGroup {
+    flex-direction: column;
+  }
+
+  .issueHeaderTop {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .issueMeta {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .imageGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .engagement {
+    flex-direction: column;
+    gap: 1.5rem;
+  }
+
+  .sampleButton {
+    flex-direction: column;
+    align-items: start;
+    gap: 0.5rem;
+  }
+}
+
+/* ============================================================
+   ENHANCED CITIZEN COMMUNICATION STYLES
+   ============================================================ */
+
+/* Status Summary Card */
+.statusSummaryCard {
+  padding: 2rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f8f9fa 100%);
+  border: 1px solid #e0e0e0;
+}
+
+.statusSummaryHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 1.5rem;
+}
+
+.statusSummaryLeft {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.statusSummaryLeft h2 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: #212121;
+  margin: 0;
+}
+
+.issueIdBadge {
+  font-family: monospace;
+  font-size: 0.875rem;
+  color: #2196f3;
+  background: #e3f2fd;
+  padding: 0.25rem 0.75rem;
+  border-radius: 4px;
+  font-weight: 600;
+  display: inline-block;
+  width: fit-content;
+}
+
+/* Progress Section */
+.progressSection {
+  background: #f5f5f5;
+  padding: 1.25rem;
+  border-radius: 0.5rem;
+  margin-bottom: 1.5rem;
+}
+
+.progressHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.75rem;
+  font-size: 0.875rem;
+  font-weight: 500;
+  color: #616161;
+}
+
+.progressValue {
+  font-weight: 700;
+  color: #212121;
+  font-size: 1rem;
+}
+
+.progressBar {
+  height: 10px;
+  background: #e0e0e0;
+  border-radius: 10px;
+  overflow: hidden;
+  margin-bottom: 0.75rem;
+}
+
+.progressFill {
+  height: 100%;
+  border-radius: 10px;
+  transition: width 0.5s ease;
+}
+
+.progressMeta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.75rem;
+  color: #757575;
+}
+
+/* Current Message Box */
+.currentMessage {
+  display: flex;
+  gap: 1rem;
+  padding: 1.25rem;
+  background: #e3f2fd;
+  border-radius: 0.5rem;
+  border-left: 4px solid #2196f3;
+}
+
+.messageIcon {
+  font-size: 1.5rem;
+  flex-shrink: 0;
+}
+
+.messageContent h4 {
+  font-size: 0.875rem;
+  font-weight: 600;
+  color: #1565c0;
+  margin: 0 0 0.5rem 0;
+}
+
+.messageContent p {
+  font-size: 0.9375rem;
+  color: #424242;
+  margin: 0;
+  line-height: 1.5;
+}
+
+/* Section Title */
+.sectionTitle {
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: #212121;
+  margin: 0 0 1rem 0;
+}
+
+/* Issue Description */
+.issueDescription {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.issueDescription h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #424242;
+  margin: 0 0 0.5rem 0;
+}
+
+.issueDescription p {
+  color: #616161;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* Issue Image */
+.issueImage {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid #e0e0e0;
+}
+
+.issueImage h4 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #424242;
+  margin: 0 0 1rem 0;
+}
+
+.issueImage img {
+  max-width: 100%;
+  max-height: 300px;
+  border-radius: 0.5rem;
+  border: 2px solid #e0e0e0;
+  object-fit: contain;
+}
+
+/* Enhanced Timeline */
+.timelineSubtitle {
+  font-size: 0.875rem;
+  color: #757575;
+  margin: 0 0 1.5rem 0;
+}
+
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  padding-left: 0;
+}
+
+.timeline::before {
+  display: none;
+}
+
+.timelineItem {
+  display: flex;
+  gap: 1rem;
+  padding-bottom: 1.5rem;
+  opacity: 1;
+  position: relative;
+}
+
+.timelineItem.latest {
+  background: #f0f9ff;
+  margin: -0.75rem -1rem 0.75rem -1rem;
+  padding: 1rem 1rem 1.5rem 1rem;
+  border-radius: 0.5rem;
+  border: 1px solid #bae6fd;
+}
+
+.timelineIndicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.timelineDot {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.75rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: #9e9e9e;
+  position: static;
+  border: none;
+}
+
+.timelineDot.pending {
+  background: #ff9800;
+}
+
+.timelineDot.inProgress {
+  background: #2196f3;
+}
+
+.timelineDot.resolved {
+  background: #4caf50;
+}
+
+.timelineDot.rejected {
+  background: #f44336;
+}
+
+.timelineLine {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: #e0e0e0;
+  margin-top: 4px;
+}
+
+.timelineContent {
+  flex: 1;
+  padding-top: 0.25rem;
+}
+
+.timelineHeader {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 0.5rem;
+}
+
+.timelineTime {
+  font-size: 0.75rem;
+  color: #9e9e9e;
+}
+
+.timelineMessage {
+  font-size: 0.9375rem;
+  color: #424242;
+  line-height: 1.5;
+  margin: 0 0 0.25rem 0;
+}
+
+.timelineDate {
+  font-size: 0.75rem;
+  color: #9e9e9e;
+  margin: 0;
+}
+
+.noUpdates {
+  padding: 2rem;
+  text-align: center;
+  color: #757575;
+  background: #fafafa;
+  border-radius: 0.5rem;
+}
+
+/* Help Card */
+.helpCard {
+  padding: 1.5rem;
+  background: #fffbeb;
+  border-color: #fcd34d;
+}
+
+.helpCard h3 {
+  font-size: 1rem;
+  font-weight: 600;
+  color: #92400e;
+  margin: 0 0 0.5rem 0;
+}
+
+.helpCard p {
+  font-size: 0.875rem;
+  color: #78350f;
+  margin: 0 0 1rem 0;
+  line-height: 1.5;
+}
+
+.helpActions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+/* Responsive updates */
+@media (max-width: 768px) {
+  .statusSummaryHeader {
+    flex-direction: column;
+    gap: 1rem;
+  }
+
+  .progressMeta {
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+
+  .currentMessage {
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+
+  .timelineItem.latest {
+    margin: -0.5rem -0.5rem 0.5rem -0.5rem;
+    padding: 0.75rem;
+  }
+
+  .helpActions {
+    flex-direction: column;
+  }
+}
